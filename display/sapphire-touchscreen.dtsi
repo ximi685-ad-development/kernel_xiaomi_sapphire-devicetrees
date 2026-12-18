@@ -78,3 +78,20 @@
 		panel = <&dsi_nt36672e_fhd_plus_90hz_video &dsi_nt36672e_fhd_plus_120hz_video>;
 	};
 };
+
+/*
+ * Keep only the FocalTech controller active on this bus; the reference
+ * Synaptics/Novatek nodes are disabled, as in the other khaje touch
+ * overlays.
+ */
+&qupv3_se2_i2c {
+	qcom,i2c-touch-active = "focaltech,fts";
+
+	synaptics_tcm@20 {
+		status = "disabled";
+	};
+
+	novatek@62 {
+		status = "disabled";
+	};
+};
